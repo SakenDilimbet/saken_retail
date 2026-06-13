@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор — 1% цены = 11% прибыли</title>
+  <link rel="stylesheet" href="price-1pct.css" />
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="hero">
+      <div class="hero-brand">
+        <img src="logo.jpg" alt="RBA" class="logo" />
+        <div class="hero-tag">Ритейл-аналитика</div>
+      </div>
+      <h1 class="hero-title">Калькулятор маржинальности</h1>
+      <p class="hero-sub">
+        Введите показатели вашего магазина — калькулятор мгновенно покажет,
+        сколько денег вы получите от минимального изменения цен.
+      </p>
+    </header>
+
+    <main class="main">
+
+      <!-- Inputs -->
+      <section class="card inputs-card">
+        <h2 class="card-title">Исходные данные</h2>
+        <div class="fields">
+
+          <div class="field">
+            <label for="revenue">Среднемесячный оборот магазина</label>
+            <div class="input-wrap">
+              <input type="text" id="revenue" placeholder="1 000 000" inputmode="numeric" autocomplete="off" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gross">Среднемесячная валовая прибыль</label>
+            <div class="input-wrap">
+              <input type="text" id="gross" placeholder="300 000" inputmode="numeric" autocomplete="off" />
+            </div>
+            <div class="field-hint" id="gross-hint"></div>
+          </div>
+
+          <div class="field">
+            <label for="margin">Средняя маржинальность товаров</label>
+            <div class="input-wrap input-wrap--pct">
+              <input type="number" id="margin" placeholder="30" min="0" max="100" step="0.5" />
+              <span class="pct-badge">%</span>
+            </div>
+            <div class="field-hint" id="margin-hint"></div>
+          </div>
+
+          <div class="field">
+            <label for="expenses">Среднемесячные расходы</label>
+            <div class="input-wrap">
+              <input type="text" id="expenses" placeholder="200 000" inputmode="numeric" autocomplete="off" />
+            </div>
+            <div class="field-hint" id="expenses-hint"></div>
+          </div>
+
+          <div class="field">
+            <label for="expenses-pct">Расходы от оборота</label>
+            <div class="input-wrap input-wrap--pct">
+              <input type="number" id="expenses-pct" placeholder="20" min="0" max="100" step="0.5" />
+              <span class="pct-badge">%</span>
+            </div>
+            <div class="field-hint" id="expenses-pct-hint"></div>
+          </div>
+
+        </div>
+
+        <!-- Price slider -->
+        <div class="slider-block">
+          <div class="slider-header">
+            <span class="slider-label">Повышение цен</span>
+            <span class="slider-val"><span id="pct-val">1.0</span>%</span>
+          </div>
+          <input type="range" id="pct-slider" min="0.1" max="5" step="0.1" value="1" />
+          <div class="slider-ticks">
+            <span>0.1%</span><span>1%</span><span>2%</span><span>3%</span><span>4%</span><span>5%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="results" id="results" aria-live="polite">
+
+        <div class="results-grid">
+          <div class="result-card result-card--revenue">
+            <div class="rc-icon">📈</div>
+            <div class="rc-label">Плановая выручка / месяц</div>
+            <div class="rc-value" id="r-rev-month">—</div>
+            <div class="rc-sub" id="r-rev-month-delta"></div>
+          </div>
+          <div class="result-card result-card--revenue">
+            <div class="rc-icon">📅</div>
+            <div class="rc-label">Плановая выручка / год</div>
+            <div class="rc-value" id="r-rev-year">—</div>
+            <div class="rc-sub" id="r-rev-year-delta"></div>
+          </div>
+          <div class="result-card result-card--profit">
+            <div class="rc-icon">💰</div>
+            <div class="rc-label">Доп. прибыль / месяц</div>
+            <div class="rc-value" id="r-profit-month">—</div>
+            <div class="rc-sub" id="r-profit-month-pct"></div>
+          </div>
+          <div class="result-card result-card--profit">
+            <div class="rc-icon">🏆</div>
+            <div class="rc-label">Доп. прибыль / год</div>
+            <div class="rc-value" id="r-profit-year">—</div>
+            <div class="rc-sub" id="r-profit-year-pct"></div>
+          </div>
+        </div>
+
+        <!-- Insight -->
+        <div class="insight-box" id="insight-box">
+          <div class="insight-icon">💡</div>
+          <p class="insight-text" id="insight-text">
+            Введите данные вашего магазина, чтобы увидеть результат.
+          </p>
+        </div>
+
+        <!-- Mini table -->
+        <div class="table-wrap" id="table-wrap">
+          <table class="detail-table">
+            <thead>
+              <tr>
+                <th>Показатель</th>
+                <th>Сейчас / мес</th>
+                <th>После / мес</th>
+                <th>Прирост</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="tl">Выручка</td>
+                <td id="tb-r0">—</td>
+                <td id="tb-r1">—</td>
+                <td class="td-green" id="tb-rd">—</td>
+              </tr>
+              <tr>
+                <td class="tl">Валовая прибыль</td>
+                <td id="tb-g0">—</td>
+                <td id="tb-g1">—</td>
+                <td class="td-green" id="tb-gd">—</td>
+              </tr>
+              <tr class="tr-highlight">
+                <td class="tl"><strong>Чистая прибыль</strong></td>
+                <td id="tb-p0">—</td>
+                <td id="tb-p1">—</td>
+                <td class="td-green" id="tb-pd">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      Разработано Cәкен Ділімбет
+    </footer>
+
+  </div>
+
+  <script src="price-1pct.js"></script>
+</body>
+</html>
